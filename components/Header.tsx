@@ -4,14 +4,14 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-const mobileOnly = new Set(["/trees", "/careers", "/horse-cattle-show"]);
+const mobileOnly = new Set(["/trees", "/careers"]);
 const nav = [
   { href: "/about", label: "About" },
   { href: "/leadership", label: "Leadership" },
   { href: "/agencies", label: "Agencies" },
   { href: "/parks", label: "Parks" },
   { href: "/projects", label: "Projects" },
-  { href: "/horse-cattle-show", label: "Horse & Cattle Show" },
+  { href: "/horse-cattle-show", label: "Horse & Cattle" },
   { href: "/trees", label: "Trees" },
   { href: "/services", label: "Services" },
   { href: "/careers", label: "Careers" },
@@ -24,19 +24,19 @@ export function Header() {
     <header className="sticky top-0 z-40 shadow-[0_1px_0_var(--line)]">
       <div className="bg-paper/95 backdrop-blur">
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3" aria-label="Punjab Horticulture Authority, home">
+          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Punjab Horticulture Authority, home">
             <Image src="/img/pha-logo.png" alt="" width={48} height={51} className="h-12 w-auto" priority />
             <span className="leading-tight">
-              <span className="block font-display text-[19px] font-semibold text-canopy">Punjab Horticulture Authority</span>
-              <span className="block text-xs text-muted">Transforming Punjab’s Landscapes</span>
+              <span className="block whitespace-nowrap font-display text-[19px] font-semibold text-canopy">Punjab Horticulture Authority</span>
+              <span className="hidden whitespace-nowrap text-xs text-muted 2xl:block">Transforming Punjab’s Landscapes</span>
             </span>
           </Link>
-          <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
+          <nav aria-label="Main" className="hidden items-center gap-0.5 min-[1420px]:flex">
             {nav.filter((n) => !mobileOnly.has(n.href)).map((n) => {
               const active = path.startsWith(n.href);
               return (
                 <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined}
-                  className={`relative rounded-md px-3 py-2 text-[15px] font-medium whitespace-nowrap transition-colors hover:text-canopy ${active ? "text-canopy after:absolute after:inset-x-3 after:-bottom-[1.05rem] after:h-[3px] after:bg-sun" : "text-ink/75"}`}>
+                  className={`relative rounded-md px-2.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors hover:text-canopy ${active ? "text-canopy after:absolute after:inset-x-2.5 after:-bottom-[1.05rem] after:h-[3px] after:bg-sun" : "text-ink/75"}`}>
                   {n.label}
                 </Link>
               );
@@ -48,12 +48,12 @@ export function Header() {
               Report a problem
             </Link>
           </nav>
-          <button type="button" className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium xl:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
+          <button type="button" className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium min-[1420px]:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
             {open ? "Close" : "Menu"}
           </button>
         </div>
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-paper xl:hidden">
+          <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-paper min-[1420px]:hidden">
             <div className="wrap grid gap-1 py-3 sm:grid-cols-2">
               {[...nav, { href: "/basant", label: "Basant 2027" }].map((n) => (
                 <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="rounded-md px-3 py-3 font-medium hover:bg-mist">{n.label}</Link>
