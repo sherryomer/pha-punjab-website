@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --canopy: #0f3d24;
+  --canopy-deep: #071f12;
+  --leaf: #2e7d4f;
+  --marigold: #f2b705;
+  --sun: #f6c90e;
+  --petal: #8a2a5b;
+  --sand: #e8d9a8;
+  --mist: #eef3e8;
+  --paper: #f9faf6;
+  --ink: #14231b;
+  --muted: #4d5f54;
+  --line: #d6e2d3;
+}
+
+@theme inline {
+  --color-canopy: var(--canopy);
+  --color-canopy-deep: var(--canopy-deep);
+  --color-leaf: var(--leaf);
+  --color-marigold: var(--marigold);
+  --color-sun: var(--sun);
+  --color-petal: var(--petal);
+  --color-sand: var(--sand);
+  --color-mist: var(--mist);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-body), sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body), system-ui, sans-serif; }
+h1, h2, h3 { font-family: var(--font-display), serif; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+.font-display { font-family: var(--font-display), serif; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 2px; border-radius: 4px; }
+::selection { background: var(--sand); }
+
+.wrap { margin-inline: auto; width: 100%; max-width: 76rem; padding-inline: 1rem; }
+@media (min-width: 640px) { .wrap { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .wrap { padding-inline: 2rem; } }
+
+@keyframes tile-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+.tile { animation: tile-in .45s cubic-bezier(.2,.8,.2,1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tile { animation: none; }
+  * { transition-duration: 0s !important; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero-rise > * { animation: rise .8s cubic-bezier(.2,.8,.2,1) backwards; }
+.hero-rise > *:nth-child(2) { animation-delay: .12s; }
+.hero-rise > *:nth-child(3) { animation-delay: .24s; }
+@keyframes drift { from { transform: scale(1.06); } to { transform: scale(1.0); } }
+.hero-img { animation: drift 14s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .hero-rise > *, .hero-img { animation: none; } }
