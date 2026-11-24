@@ -44,6 +44,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/agencies">Explore the Agencies</ButtonLink>
               <ButtonLink href="/projects" variant="ghost">See our projects</ButtonLink>
+              <ButtonLink href="/ask-pha" variant="ghost">Ask PHA</ButtonLink>
             </div>
           </div>
           <aside className="hero-rise relative rounded-3xl bg-petal/85 p-6 shadow-2xl ring-1 ring-white/25 backdrop-blur-md sm:p-7" aria-label="Basant 2027">

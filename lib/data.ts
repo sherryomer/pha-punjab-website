@@ -49,20 +49,23 @@ export const headlineStats = [
 
 export const leadership = {
   authority: {
-    title: "The Authority",
-    body: "Chaired by the Chief Minister, the Authority sets policy for all 41 Agencies.",
+    title: "Chairperson",
+    name: "Maryam Nawaz Sharif",
+    unit: "Chief Minister, Punjab",
+    photo: "/leadership/maryam-nawaz-sharif-white.webp",
+    body: "The Chairperson oversees the Authority, which sets policy for all 41 Agencies.",
   },
-  dg: { title: "Director General", unit: "Head of the Authority and Secretary of the board" },
+  dg: { title: "Director General", unit: "Head Office lead and Board Secretary", name: "Raja Mansoor Ahmad", photo: "/leadership/raja-mansoor-ahmad-white.webp" },
   adgs: [
-    { title: "Additional Director General", unit: "Planning & Development" },
-    { title: "Additional Director General", unit: "Revenue" },
-    { title: "Additional Director General", unit: "Operations" },
+    { title: "Additional Director General", unit: "Operations", name: "Nausheen Sarwar", photo: "/leadership/nausheen-sarwar-white.webp" },
+    { title: "Additional Director General", unit: "Revenue", name: "Rameesha Javaid", photo: "/leadership/rameesha-javaid.webp" },
+    { title: "Additional Director General", unit: "Planning & Development", name: "Khurram Bashir", photo: "/leadership/khurram-bashir-white.webp", photoBrightness: 1.5 },
   ],
   directors: [
-    { title: "Director", unit: "Planning & Development", staff: ["Deputy Director, P&D", "Assistant Director, Engineering", "Assistant Director, Architect / Landscape"] },
+    { title: "Director", unit: "Admin & Finance", name: "Hafiz Bilal Basra", photo: "/leadership/hafiz-bilal-basra-clean.webp", staff: ["Deputy Director, Finance", "Deputy Director, Admin", "Assistant Director, Audit", "Assistant Director, Accounts & Budget"] },
     { title: "Director", unit: "Horticulture", staff: ["Deputy Director, Horticulture", "Assistant Director, Horticulture", "Deputy Director, Resource & Marketing"] },
-    { title: "Director", unit: "Headquarter", staff: ["PRO, Public Relations", "Law Officer", "Deputy Director, IT / Monitoring"] },
-    { title: "Director", unit: "Admin & Finance", staff: ["Deputy Director, Finance", "Deputy Director, Admin", "Assistant Director, Audit", "Assistant Director, Accounts & Budget"] },
+    { title: "Director", unit: "Headquarters", name: "Saadia Jamal", staff: ["PRO, Public Relations", "Law Officer", "Deputy Director, IT / Monitoring"] },
+    { title: "Director", unit: "Planning & Development", name: "Hammad Yousaf", photo: "/leadership/hammad-yousaf.webp", staff: ["Deputy Director, P&D", "Assistant Director, Engineering", "Assistant Director, Architect / Landscape"] },
   ],
   support: { posts: 32, categories: 13 },
 };

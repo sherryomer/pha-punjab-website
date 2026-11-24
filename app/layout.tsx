@@ -4,6 +4,7 @@ import "./globals.css";
 import "leaflet/dist/leaflet.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PhaChatLauncher } from "@/components/PhaChatLauncher";
 
 const display = Fraunces({ variable: "--font-display", subsets: ["latin"], axes: ["opsz", "SOFT"] });
 const body = Public_Sans({ variable: "--font-body", subsets: ["latin"] });
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <PhaChatLauncher />
       </body>
     </html>
   );
