@@ -15,6 +15,7 @@ const nav = [
   { href: "/trees", label: "Trees" },
   { href: "/services", label: "Services" },
   { href: "/careers", label: "Careers" },
+  { href: "/tenders-notice", label: "Tenders Notice" },
 ];
 
 export function Header() {
@@ -23,7 +24,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 shadow-[0_1px_0_var(--line)]">
       <div className="bg-paper/95 backdrop-blur">
-        <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
+        <div className="mx-auto flex h-[4.5rem] w-full max-w-[76rem] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 min-[1420px]:max-w-[84rem]">
           <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Punjab Horticulture Authority, home">
             <Image src="/img/pha-logo.png" alt="" width={48} height={51} className="h-12 w-auto" priority />
             <span className="leading-tight">
