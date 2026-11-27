@@ -24,20 +24,20 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 shadow-[0_1px_0_var(--line)]">
       <div className="bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex h-[4.5rem] w-full max-w-[76rem] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 min-[1420px]:max-w-[84rem]">
-          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Punjab Horticulture Authority, home">
-            <Image src="/img/pha-logo.png" alt="" width={48} height={51} className="h-12 w-auto" priority />
+        <div className="mx-auto flex min-h-[4.5rem] w-full max-w-[92rem] items-center justify-between gap-3 px-4 py-2 sm:gap-4 sm:px-6 lg:px-8">
+          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3 min-[1420px]:shrink-0" aria-label="Punjab Horticulture Authority, home">
+            <Image src="/img/pha-logo.png" alt="" width={48} height={51} className="h-10 w-auto shrink-0 sm:h-12" priority />
             <span className="leading-tight">
-              <span className="block whitespace-nowrap font-display text-[19px] font-semibold text-canopy">Punjab Horticulture Authority</span>
+              <span className="block font-display text-base sm:text-[19px] font-semibold text-canopy">Punjab Horticulture Authority</span>
               <span className="hidden whitespace-nowrap text-xs text-muted 2xl:block">Transforming Punjab’s Landscapes</span>
             </span>
           </Link>
-          <nav aria-label="Main" className="hidden items-center gap-0.5 min-[1420px]:flex">
+          <nav aria-label="Main" className="hidden min-w-0 flex-wrap items-center justify-end gap-x-0.5 gap-y-1 min-[1420px]:flex">
             {nav.filter((n) => !mobileOnly.has(n.href)).map((n) => {
               const active = path.startsWith(n.href);
               return (
                 <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined}
-                  className={`relative rounded-md px-2.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors hover:text-canopy ${active ? "text-canopy after:absolute after:inset-x-2.5 after:-bottom-[1.05rem] after:h-[3px] after:bg-sun" : "text-ink/75"}`}>
+                  className={`relative rounded-md px-2.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors hover:text-canopy ${active ? "text-canopy after:absolute after:inset-x-2.5 after:bottom-0 after:h-[3px] after:bg-sun" : "text-ink/75"}`}>
                   {n.label}
                 </Link>
               );
@@ -49,12 +49,12 @@ export function Header() {
               Report a problem
             </Link>
           </nav>
-          <button type="button" className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium min-[1420px]:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
+          <button type="button" className="shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium min-[1420px]:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
             {open ? "Close" : "Menu"}
           </button>
         </div>
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-paper min-[1420px]:hidden">
+          <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line bg-paper min-[1420px]:hidden">
             <div className="wrap grid gap-1 py-3 sm:grid-cols-2">
               {[...nav, { href: "/basant", label: "Basant 2027" }].map((n) => (
                 <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="rounded-md px-3 py-3 font-medium hover:bg-mist">{n.label}</Link>
