@@ -94,26 +94,25 @@ export type Project = {
   stage: Stage;
   status: Status;
   summary: string;
-  cost?: string;
 };
 
 export const projects: Project[] = [
   // In progress
-  { title: "20 new Horticulture Agencies", where: "Province-wide", when: "Operational by January 2027", stage: "In progress", status: "Approved", cost: "Rs 2,301 M seed money, 2026-27", summary: "The Act is extended to 20 more districts under section 1(3). Parks, assets and staff move across from Municipal Committees." },
-  { title: "Machinery for all 41 Agencies", where: "Province-wide", when: "Contract target 3 Feb 2027", stage: "In progress", status: "Approved", cost: "Rs 3.282 bn", summary: "3,973 units in 43 categories, from tractors and bowsers to mowers and hand tools. NESPAK is running procurement." },
+  { title: "20 new Horticulture Agencies", where: "Province-wide", when: "Operational by January 2027", stage: "In progress", status: "Approved", summary: "The Act is extended to 20 more districts under section 1(3). Parks, assets and staff move across from Municipal Committees." },
+  { title: "Machinery for all 41 Agencies", where: "Province-wide", when: "Contract target 3 Feb 2027", stage: "In progress", status: "Approved", summary: "3,973 units in 43 categories, from tractors and bowsers to mowers and hand tools. NESPAK is running procurement." },
   { title: "Recruitment drive", where: "Head Office and Agencies", when: "Officers posted by 12 Jan 2027", stage: "In progress", status: "Approved", summary: "2,806 posts to be advertised on lump-sum packages: 806 for Head Office and the 11 earlier Agencies, 2,000 for the 20 newest." },
   { title: "PITB digital dashboard", where: "Province-wide", when: "Module 1 due", stage: "In progress", status: "Approved", summary: "Staff attendance, GPS- and photo-verified field work, park mapping and inventory in one place." },
   { title: "Flowering-tree roads", where: "All districts", when: "Planting under way, Oct 2026", stage: "In progress", status: "Approved", summary: "Each district picks its major roads. In Lahore: 500 Amaltas on Lake City Road, 1,155 Bougainvillea on Khayaban-e-Jinnah and 3,936 bamboo on Atta Bakhsh Road." },
-  { title: "Upgrade of 314 Category-C parks", where: "Lahore", when: "Work about to start", stage: "In progress", status: "Approved", cost: "Rs 1,884 M", summary: "Benches, water supply, boundary walls, solar lighting, play equipment and an 8 ft walking track in every small park." },
+  { title: "Upgrade of 314 Category-C parks", where: "Lahore", when: "Work about to start", stage: "In progress", status: "Approved", summary: "Benches, water supply, boundary walls, solar lighting, play equipment and an 8 ft walking track in every small park." },
   { title: "Bagh-e-Jinnah Rose Garden revival", where: "Lahore", when: "Under way since Nov 2025", stage: "In progress", status: "Press", summary: "35 more rose varieties are being added to the existing 165, taking the garden back to about 200." },
   { title: "Nehru Park and railway green belts", where: "Lahore", when: "Early completion ordered, Oct 2026", stage: "In progress", status: "Press", summary: "Restoring the historic Nehru Park in the Walled City and finishing green belts along the railway tracks." },
   // Upcoming
   { title: "Gol Bagh (Nasir Bagh) redevelopment", where: "Lahore", when: "Works 19 Apr to 15 Dec 2027", stage: "Upcoming", status: "Proposed", summary: "A 13-acre heritage park beside GC University: gateways, walkways, jogging track, lake and amphitheatre. 5,873 trees and shrubs are kept." },
-  { title: "Akhara and cricket ground, Greater Iqbal Park", where: "Lahore", when: "Opening 15 Nov 2027", stage: "Upcoming", status: "Proposed", cost: "Rs 507.5 M for both", summary: "A Mughal-style wrestling building with mat and mud pits, a gym and pond, plus a floodlit cricket ground with pavilion." },
-  { title: "A nursery in every district", where: "Province-wide", when: "Survey and BOQ next", stage: "Upcoming", status: "Proposed", cost: "Rs 7.65 M per model acre", summary: "Agencies grow their own trees, shrubs, palms and flowers and sell plants to the public at fair prices. A 50-acre central nursery serves divisional districts." },
-  { title: "Machinery sheds", where: "Province-wide", when: "Board approval", stage: "Upcoming", status: "Proposed", cost: "Rs 25.306 M per 3-kanal shed", summary: "Standard sheds sized from 10 marla to 3 kanal; Lahore gets 12 across eight zones and four sites." },
-  { title: "Model Neighbourhood Park", where: "21 cities", when: "Pilot sites next", stage: "Upcoming", status: "Proposed", cost: "About Rs 31 M each", summary: "One standard 36,000 sq ft design, about 65% green, with trees, irrigation, access and safety first." },
-  { title: "200,000 Amaltas trees", where: "Lahore roads", when: "Proposed", stage: "Upcoming", status: "Proposed", cost: "Rs 315.9 M", summary: "The flagship plantation proposal: 7–9 ft trees in 18-inch pots along Lahore's roads." },
+  { title: "Akhara and cricket ground, Greater Iqbal Park", where: "Lahore", when: "Opening 15 Nov 2027", stage: "Upcoming", status: "Proposed", summary: "A Mughal-style wrestling building with mat and mud pits, a gym and pond, plus a floodlit cricket ground with pavilion." },
+  { title: "A nursery in every district", where: "Province-wide", when: "Survey and BOQ next", stage: "Upcoming", status: "Proposed", summary: "Agencies grow their own trees, shrubs, palms and flowers and sell plants to the public. A 50-acre central nursery serves divisional districts." },
+  { title: "Machinery sheds", where: "Province-wide", when: "Board approval", stage: "Upcoming", status: "Proposed", summary: "Standard sheds sized from 10 marla to 3 kanal; Lahore gets 12 across eight zones and four sites." },
+  { title: "Model Neighbourhood Park", where: "21 cities", when: "Pilot sites next", stage: "Upcoming", status: "Proposed", summary: "One standard 36,000 sq ft design, about 65% green, with trees, irrigation, access and safety first." },
+  { title: "200,000 Amaltas trees", where: "Lahore roads", when: "Proposed", stage: "Upcoming", status: "Proposed", summary: "The flagship plantation proposal: 7–9 ft trees in 18-inch pots along Lahore's roads." },
   { title: "Heritage tree register and GIS tree map", where: "Province-wide", when: "Under the 2026 regulations", stage: "Upcoming", status: "Approved", summary: "A public online register with GPS locations and photos, and a province-wide tree inventory." },
   { title: "Agencies at tehsil level", where: "Punjab", when: "CM direction, Oct 2026", stage: "Upcoming", status: "Proposed", summary: "The second phase, after the 41 district Agencies." },
   // Completed
@@ -139,17 +138,6 @@ export const complaintTiers = [
   { hours: 72, items: ["Green belts", "Overcharging and quality", "Staff", "Lighting and electricity", "Play areas", "Unauthorised commercial activity", "Stray animals"] },
   { hours: 120, items: ["Damage", "Gyms", "Benches and furniture", "Boundary and fencing", "Other"] },
   { hours: 168, items: ["Plant delivery", "Paths and walking tracks", "Tree upkeep", "Encroachment", "Access for persons with disabilities"] },
-];
-
-export const fundingHeads = [
-  { head: "Machinery, 41 Agencies", m: 2597.95 },
-  { head: "Official vehicles", m: 1070.0 },
-  { head: "Branding and first-year operation and maintenance", m: 684.24 },
-  { head: "52 machinery sheds", m: 1053.91 },
-  { head: "Operations gap, 20 existing Agencies (not Lahore)", m: 1745.0 },
-  { head: "Salary shortfall, 11 new Agencies", m: 80.0 },
-  { head: "314 Category-C parks, Lahore", m: 1884.0 },
-  { head: "Seed money, 20 new Agencies (2026-27)", m: 2301.0 },
 ];
 
 export const milestones = [

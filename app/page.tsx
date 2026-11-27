@@ -158,7 +158,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Section title="Work under way" intro="The biggest programme is the 19 October 2026 Cabinet approval of Rs 11,416 million to extend PHA to the 20 newest districts.">
+      <Section title="Work under way" intro="On 19 October 2026, the Cabinet approved extending PHA to 20 more districts.">
         <ul className="grid gap-6 lg:grid-cols-3">
           {work.map(({ p, img }) => (
             <li key={p.title} className="group overflow-hidden rounded-2xl bg-white ring-1 ring-line transition hover:shadow-xl">
@@ -170,7 +170,7 @@ export default function Home() {
                 <p className="text-sm text-muted">{p.where}</p>
                 <h3 className="mt-1 text-2xl leading-snug text-canopy">{p.title}</h3>
                 <p className="mt-3 text-muted">{p.summary}</p>
-                <p className="mt-4 border-t border-line pt-3 text-sm font-semibold">{p.cost ?? p.when}</p>
+                <p className="mt-4 border-t border-line pt-3 text-sm font-semibold">{p.when}</p>
               </div>
             </li>
           ))}

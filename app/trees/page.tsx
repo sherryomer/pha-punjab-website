@@ -18,7 +18,7 @@ export default function Page() {
       <PageHero image="/photos/amaltas-tree.jpg" title="Trees and plantation" lead="What PHA is planting, and the rules that protect what is already standing." />
       <Section title="Plantation programmes">
         <div className="grid gap-4 md:grid-cols-3">
-          {[["200,000", "Amaltas trees proposed along Lahore’s roads, Rs 315.9 million"], ["5,591", "trees on three Lahore road sites: 500 Amaltas, 1,155 Bougainvillea, 3,936 bamboo"], ["13,853", "flower beds in Lahore this season, up from 9,505"]].map(([n, t]) => (
+          {[["200,000", "Amaltas trees proposed along Lahore’s roads"], ["5,591", "trees on three Lahore road sites: 500 Amaltas, 1,155 Bougainvillea, 3,936 bamboo"], ["13,853", "flower beds in Lahore this season, up from 9,505"]].map(([n, t]) => (
             <div key={n} className="rounded-xl border border-line bg-white p-6"><div className="font-display text-4xl font-bold text-canopy">{n}</div><p className="mt-2 text-muted">{t}</p></div>
           ))}
         </div>

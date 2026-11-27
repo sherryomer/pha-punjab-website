@@ -27,7 +27,6 @@ export function ProjectsExplorer() {
             </div>
             <h3 className="mt-3 text-xl font-semibold text-canopy">{p.title}</h3>
             <p className="mt-2 flex-1 leading-relaxed text-muted">{p.summary}</p>
-            {p.cost && <p className="mt-4 border-t border-line pt-3 text-sm font-semibold">{p.cost}</p>}
           </li>
         ))}
       </ul>
