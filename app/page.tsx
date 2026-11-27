@@ -67,7 +67,7 @@ export default function Home() {
 
       <section aria-label="Find and do" className="relative z-10 -mt-14">
         <div className="wrap">
-          <div className="grid gap-6 rounded-3xl bg-white p-5 shadow-[0_20px_50px_-20px_rgba(7,31,18,.45)] ring-1 ring-line sm:p-7 lg:grid-cols-[1.1fr_1.6fr] lg:items-center lg:gap-10">
+          <div className="grid grid-cols-1 gap-6 rounded-3xl bg-white p-5 shadow-[0_20px_50px_-20px_rgba(7,31,18,.45)] ring-1 ring-line sm:p-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)] lg:items-center lg:gap-10">
             <div className="rounded-2xl bg-canopy p-5 text-white"><DistrictSearch /></div>
             <ul className="grid gap-3 sm:grid-cols-2">
               {quick.map((q) => (

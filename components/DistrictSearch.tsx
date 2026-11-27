@@ -13,8 +13,8 @@ export function DistrictSearch() {
     <form role="search" onSubmit={(e) => { e.preventDefault(); if (matches[0]) go(matches[0].slug); else router.push("/agencies"); }} className="relative">
       <label htmlFor={id} className="mb-2 block text-sm font-medium text-white/85">Find your district’s Agency</label>
       <div className="flex rounded-full bg-white p-1.5 shadow-xl">
-        <input id={id} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Try Multan, Kasur, Murree" autoComplete="off" className="min-w-0 flex-1 rounded-full bg-transparent px-5 py-3 text-ink outline-none placeholder:text-muted/70" />
-        <button type="submit" className="rounded-full bg-canopy px-6 py-3 font-semibold text-white transition-colors hover:bg-leaf">Search</button>
+        <input id={id} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Try Multan, Kasur, Murree" autoComplete="off" className="min-w-0 flex-1 rounded-full bg-transparent px-3 py-3 sm:px-5 text-ink outline-none placeholder:text-muted/70" />
+        <button type="submit" className="shrink-0 rounded-full bg-canopy px-3 py-3 sm:px-6 font-semibold text-white transition-colors hover:bg-leaf">Search</button>
       </div>
       {q.trim() && (
         <ul className="absolute left-0 right-0 top-full z-10 mt-2 overflow-hidden rounded-2xl bg-white text-ink shadow-xl">
