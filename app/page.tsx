@@ -114,7 +114,7 @@ export default function Home() {
         <p className="wrap pb-8 text-xs text-white/55">Parks and green-belt figures cover the 21 Agencies that held parks before the 2026 expansion. Source: CM review and Cabinet papers, October 2026.</p>
       </section>
 
-      <Section tone="mist" title="One Agency in each of Punjab’s 41 districts" intro="Ten Agencies grew out of the old city authorities. Eleven followed in 2025. The Cabinet approved the last twenty on 19 October 2026 to cover every remaining district. Point at a district to see its Agency.">
+      <Section tone="mist" title="One Agency in each of Punjab’s 41 districts" intro="Ten Agencies grew out of the old city authorities. Eleven more were established in 2025. The Cabinet approved the last twenty on 19 October 2026 to cover every remaining district. Point at a district to see its Agency.">
         <InteractiveMap />
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/agencies" className="rounded-full bg-canopy px-6 py-3 font-semibold text-white hover:bg-leaf">Browse all Agencies</Link>

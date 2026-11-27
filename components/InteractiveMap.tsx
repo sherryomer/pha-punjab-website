@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { agencies, phaseMeta, type Agency, type Phase } from "@/lib/data";
+import { agencies, getAgencyHistory, phaseMeta, type Agency, type Phase } from "@/lib/data";
 import labels from "@/lib/mapLabels.json";
 import { getStat } from "@/lib/stats";
 
@@ -107,6 +107,7 @@ export function InteractiveMap({ compact = false }: { compact?: boolean }) {
 
   useEffect(() => { draw(active); }, [active, draw, ready]);
 
+  const history = active && getAgencyHistory(active);
   const stat = active ? getStat(active.slug) : undefined;
   const [ax, ay] = active ? pos[active.slug] ?? [0, 0] : [0, 0];
 
@@ -121,7 +122,7 @@ export function InteractiveMap({ compact = false }: { compact?: boolean }) {
           <span aria-hidden className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ring-4 ring-canopy" style={{ left: `${(ax / W) * 100}%`, top: `${(ay / H) * 100}%` }} />
         )}
         {agencies.map((a) => pos[a.slug] && (
-          <button key={a.slug} type="button" aria-label={`${a.name}, ${phaseMeta[a.phase].short}`} onFocus={() => setHover(a)} onBlur={() => setHover(null)} onClick={(e) => { e.stopPropagation(); setSel(a); }}
+          <button key={a.slug} type="button" aria-label={`${a.name}, ${phaseMeta[a.phase].cohort}`} onFocus={() => setHover(a)} onBlur={() => setHover(null)} onClick={(e) => { e.stopPropagation(); setSel(a); }}
             className="absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 focus-visible:opacity-100" style={{ left: `${(pos[a.slug][0] / W) * 100}%`, top: `${(pos[a.slug][1] / H) * 100}%` }} />
         ))}
       </div>
@@ -129,15 +130,16 @@ export function InteractiveMap({ compact = false }: { compact?: boolean }) {
       <div className="min-h-[18rem] rounded-3xl bg-white p-6 shadow-sm ring-1 ring-line" aria-live="polite">
         {active ? (
           <>
-            <span className="inline-flex items-center gap-2 text-sm font-medium text-muted"><span aria-hidden className="h-3 w-3 rounded" style={{ background: HEX[active.phase] }} />{phaseMeta[active.phase].short}</span>
+            <span className="inline-flex items-center gap-2 text-sm font-medium text-muted"><span aria-hidden className="h-3 w-3 rounded" style={{ background: HEX[active.phase] }} />{phaseMeta[active.phase].status}</span>
             <h3 className="mt-2 text-3xl text-canopy">Horticulture Agency {active.name}</h3>
+            {history && <p className="mt-2 text-sm text-muted">{history.label} · {history.date}</p>}
             {stat ? (
               <dl className="mt-5 grid grid-cols-3 gap-3 text-center">
                 {[[stat.parks.toLocaleString(), "parks"], [stat.acres.toLocaleString(undefined, { maximumFractionDigits: 0 }), "acres"], [`${Math.round(stat.km).toLocaleString()} km`, "green belts"]].map(([v, l]) => (
                   <div key={l} className="rounded-xl bg-mist p-3"><dd className="font-display text-2xl font-semibold text-canopy">{v}</dd><dt className="text-xs text-muted">{l}</dt></div>
                 ))}
               </dl>
-            ) : <p className="mt-4 text-muted">{phaseMeta[active.phase].blurb} Parks will be mapped as they are handed over.</p>}
+            ) : <p className="mt-4 text-muted">{phaseMeta[active.phase].blurb} Park and green-belt data will appear when published.</p>}
             <Link href={`/agencies/${active.slug}`} className="mt-6 inline-flex rounded-full bg-canopy px-6 py-3 font-semibold text-white hover:bg-leaf">Open {active.name} Agency</Link>
           </>
         ) : (
@@ -148,7 +150,7 @@ export function InteractiveMap({ compact = false }: { compact?: boolean }) {
         )}
         <ul className="mt-6 space-y-2 border-t border-line pt-4 text-sm">
           {(Object.keys(phaseMeta) as Phase[]).map((p) => (
-            <li key={p} className="flex items-center gap-3"><span aria-hidden className="h-3.5 w-3.5 rounded" style={{ background: HEX[p] }} />{phaseMeta[p].short} ({agencies.filter((a) => a.phase === p).length})</li>
+            <li key={p} className="flex items-center gap-3"><span aria-hidden className="h-3.5 w-3.5 rounded" style={{ background: HEX[p] }} />{phaseMeta[p].cohort} ({agencies.filter((a) => a.phase === p).length})</li>
           ))}
         </ul>
       </div>

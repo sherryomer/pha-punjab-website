@@ -1,4 +1,4 @@
-import { agencies, complaintTiers, phaseMeta, projects } from "./data";
+import { agencies, complaintTiers, getAgencyHistory, phaseMeta, projects } from "./data";
 
 type Source = { label: string; href: string };
 
@@ -114,9 +114,10 @@ export function answerPhaQuestion(question: string): PhaAnswer {
   );
   if (districts.length && (districtQuestion || districtNameOnly)) {
     return {
-      paragraphs: districts.map(({ name, phase }) =>
-        `The PHA directory lists Horticulture Agency ${name} for ${name}. Directory category: ${phaseMeta[phase].label}.`,
-      ),
+      paragraphs: districts.map((agency) => {
+        const history = getAgencyHistory(agency);
+        return `The PHA directory lists Horticulture Agency ${agency.name}. Status: ${phaseMeta[agency.phase].status}. ${history.label}: ${history.date}.`;
+      }),
       sources: districtSources,
     };
   }

@@ -30,11 +30,32 @@ export const agencies: Agency[] = [
   ),
 ];
 
-export const phaseMeta: Record<Phase, { label: string; short: string; blurb: string }> = {
-  established: { label: "Established agencies", short: "Established", blurb: "Former city authorities, now Horticulture Agencies under the 2025 Act." },
-  "2025": { label: "Notified in 2025", short: "Notified 2025", blurb: "Agencies notified in 2025 under the Punjab Horticulture Authority Act." },
-  "2026": { label: "Notified in 2026", short: "Notified 2026", blurb: "Approved by the Cabinet on 19 October 2026 and extended under section 1(3) of the Act." },
+export const phaseMeta = {
+  established: { status: "Established", cohort: "Established · Original authorities", blurb: "One of the original Parks and Horticulture Authorities that became district agencies under the Punjab Horticulture Authority Act, 2025." },
+  "2025": { status: "Established", cohort: "Established in 2025", blurb: "One of the 11 Horticulture Agencies established in 2025 under the Punjab Horticulture Authority Act." },
+  "2026": { status: "Notified", cohort: "Notified in November 2026", blurb: "One of the 20 Horticulture Agencies notified in November 2026." },
+} as const;
+
+type AgencyHistory = { label: string; date: string; source?: string };
+
+const originalAgencyHistory: Record<string, AgencyHistory> = {
+  lahore: { label: "Original authority established", date: "21 September 1998", source: "https://lahoredivision.punjab.gov.pk/node/58" },
+  rawalpindi: { label: "Original body documented by", date: "June 2011", source: "https://www.dawn.com/news/635676" },
+  faisalabad: { label: "Original authority established", date: "4 August 2014", source: "https://urbanunit.gov.pk/Download/publications/Files/17/2023/Faisalabad%20Regional%20Development%20Plan%20-%20Capacity%20Building_compressed.pdf" },
+  multan: { label: "Original authority established", date: "1 October 2014", source: "https://agp.gov.pk/SiteImage/Policy/Audit-Report-2015-16.pdf" },
+  sahiwal: { label: "Original authority documented by", date: "2021", source: "https://api.piciip.gop.pk/MediaGallery/downloads/REVISED-SDDR-SAHIWAL-ROADS.pdf" },
+  gujranwala: { label: "Original authority documented by", date: "May 2014", source: "https://www.dawn.com/news/1109018/_print" },
+  bahawalpur: { label: "Original authority established", date: "2014", source: "https://urbanunit.gov.pk/Download/publications/Files/14/2022/Social%20and%20Cultural%20Capital.pdf" },
+  "dg-khan": { label: "Managing parks since", date: "2015", source: "https://gssrjournal.com/article/role-of-urban-parks-in-climate-change-adaptation-the-fundamentals-for-establishment-of-indicators-with-a-special-focus-on-punjab-pakistan" },
+  sialkot: { label: "Original authority documented by", date: "August 2018", source: "https://www.dawn.com/news/1425132" },
+  sargodha: { label: "Original authority reportedly established", date: "2013", source: "https://tribune.com.pk/story/2391920/people-resist-police-bid-to-take-over-park" },
 };
+
+export function getAgencyHistory(agency: Agency): AgencyHistory {
+  if (agency.phase === "established") return originalAgencyHistory[agency.slug];
+  if (agency.phase === "2025") return { label: "Agency established", date: "2025" };
+  return { label: "Agency notified", date: "November 2026" };
+}
 
 export const headlineStats = [
   { value: "41", label: "Horticulture Agencies, one in every district" },

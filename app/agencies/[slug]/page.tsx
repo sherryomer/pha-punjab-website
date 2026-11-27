@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { agencies, phaseMeta } from "@/lib/data";
+import { agencies, getAgencyHistory, phaseMeta } from "@/lib/data";
 import { getStat } from "@/lib/stats";
 import { ParkExplorer } from "@/components/ParkExplorer";
 import { PageHero, Section } from "@/components/ui";
@@ -23,10 +23,16 @@ export default async function Page({ params }: PageProps<"/agencies/[slug]">) {
   const a = agencies.find((x) => x.slug === slug);
   if (!a) notFound();
   const s = getStat(slug);
+  const history = getAgencyHistory(a);
   const isLahore = slug === "lahore";
   return (
     <>
       <PageHero image="/photos/jilani-park.jpg" title={`Horticulture Agency ${a.name}`} lead={`${phaseMeta[a.phase].blurb} Part of the Punjab Horticulture Authority.`}>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white">
+          <span className="rounded-full bg-white/15 px-3 py-1 font-semibold">{phaseMeta[a.phase].status}</span>
+          <span>{history.label} · {history.date}</span>
+          {history.source && <a href={history.source} className="underline underline-offset-4 hover:text-sun">Date source</a>}
+        </div>
         <Link href="/agencies" className="mt-6 inline-block text-sm text-white/80 underline underline-offset-4 hover:text-white">All 41 Agencies</Link>
       </PageHero>
 
@@ -90,10 +96,10 @@ export default async function Page({ params }: PageProps<"/agencies/[slug]">) {
         <Section>
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
-              <h2 className="text-2xl text-canopy">Coming online</h2>
-              <p className="mt-3 max-w-xl text-lg text-muted">Horticulture Agency {a.name} was approved by the Cabinet on 19 October 2026 and takes over parks, assets and staff from the Municipal Committees. Its parks and green belts will appear here as they are mapped and handed over.</p>
+              <h2 className="text-2xl text-canopy">Agency details</h2>
+              <p className="mt-3 max-w-xl text-lg text-muted">Park and green-belt data for Horticulture Agency {a.name} will appear here when published.</p>
               <dl className="mt-6 divide-y divide-line rounded-xl border border-line bg-white">
-                {[["Phase", phaseMeta[a.phase].short], ["Mapped green area", a.acres ? `${a.acres.toLocaleString()} acres` : "To be published"], ["Managing Director", "To be published"]].map(([k, v]) => (
+                {[["Status", phaseMeta[a.phase].status], ["Mapped green area", a.acres ? `${a.acres.toLocaleString()} acres` : "To be published"], ["Managing Director", "To be published"]].map(([k, v]) => (
                   <div key={k} className="grid gap-1 px-5 py-4 sm:grid-cols-[12rem_1fr]"><dt className="text-sm text-muted">{k}</dt><dd className="font-medium">{v}</dd></div>
                 ))}
               </dl>
