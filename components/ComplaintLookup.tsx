@@ -20,7 +20,7 @@ export function ComplaintLookup() {
         <p className="font-display text-4xl font-bold text-marigold" aria-live="polite">{fmt(hours)}</p>
         <p className="mt-1 text-sm text-white/75">from the time it is assigned to an Agency.</p>
         {urgent && <p className="mt-4 rounded-md bg-white/10 p-3 text-sm">This category runs 24×7 with an on-call officer in each Agency.</p>}
-        <p className="mt-6 border-t border-white/20 pt-4 text-sm text-white/75">The helpline number and complaint portal will be published here at launch.</p>
+        <p className="mt-6 border-t border-white/20 pt-4 text-sm text-white/75">To file a complaint, call the PHA helpline at <a href="tel:1339" className="font-semibold text-marigold underline underline-offset-4">1339</a>.</p>
       </div>
       <ul className="space-y-3">
         {complaintTiers.map((t) => (

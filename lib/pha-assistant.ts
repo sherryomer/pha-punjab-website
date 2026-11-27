@@ -63,7 +63,7 @@ export function answerPhaQuestion(question: string): PhaAnswer {
     (includes("report") && (category || /\b(problem|issue|park|damage)\b/.test(query)));
 
   if (isComplaint) {
-    const intake = "The Services page publishes complaint categories and their targets. It says the helpline number and complaint portal will be published at launch.";
+    const intake = "To file a complaint, call the PHA helpline at 1339. The Services page lists complaint categories and their resolution targets.";
     return {
       paragraphs: category
         ? [`The published target for “${category.item}” is ${category.hours} hours from assignment to an agency.`, intake]
