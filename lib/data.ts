@@ -69,7 +69,7 @@ export const leadership = {
   adgs: [
     { title: "Additional Director General", unit: "Operations", name: "Nausheen Sarwar", photo: "/leadership/nausheen-sarwar-white.webp" },
     { title: "Additional Director General", unit: "Revenue", name: "Rameesha Javaid", photo: "/leadership/rameesha-javaid.webp" },
-    { title: "Additional Director General", unit: "Planning & Development", name: "Khurram Bashir", photo: "/leadership/khurram-bashir-white.webp", photoBrightness: 1.5 },
+    { title: "Additional Director General", unit: "Planning & Development", name: "Khurram Bashir", photo: "/leadership/khurram-bashir-portrait.webp" },
   ],
   directors: [
     { title: "Director", unit: "Admin & Finance", name: "Hafiz Bilal Basra", photo: "/leadership/hafiz-bilal-basra-clean.webp", staff: ["Deputy Director, Finance", "Deputy Director, Admin", "Assistant Director, Audit", "Assistant Director, Accounts & Budget"] },
