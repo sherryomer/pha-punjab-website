@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { agencies, getAgencyHistory, phaseMeta } from "@/lib/data";
-import { formatStat, getStat } from "@/lib/stats";
+import { formatStat, getNewAgencyStat, getStat, newAgencyFigures } from "@/lib/stats";
 import { ParkExplorer } from "@/components/ParkExplorer";
 import { PageHero, Section } from "@/components/ui";
 
@@ -23,6 +23,7 @@ export default async function Page({ params }: PageProps<"/agencies/[slug]">) {
   const a = agencies.find((x) => x.slug === slug);
   if (!a) notFound();
   const s = getStat(slug);
+  const newAgencyStat = getNewAgencyStat(slug);
   const history = getAgencyHistory(a);
   const isLahore = slug === "lahore";
   return (
@@ -97,9 +98,11 @@ export default async function Page({ params }: PageProps<"/agencies/[slug]">) {
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="text-2xl text-canopy">Agency details</h2>
-              <p className="mt-3 max-w-xl text-lg text-muted">Park and green-belt data for Horticulture Agency {a.name} will appear here when published.</p>
+              <p className="mt-3 max-w-xl text-lg text-muted">
+                {newAgencyStat ? "The figures below cover city limits. Individual park listings are awaiting publication." : `Park and green-belt data for Horticulture Agency ${a.name} will appear here when published.`}
+              </p>
               <dl className="mt-6 divide-y divide-line rounded-xl border border-line bg-white">
-                {[["Status", phaseMeta[a.phase].status], ["Mapped green area", a.acres ? `${a.acres.toLocaleString()} acres` : "To be published"], ["Managing Director", "To be published"]].map(([k, v]) => (
+                {[["Status", phaseMeta[a.phase].status], ...(newAgencyStat ? newAgencyFigures(newAgencyStat).map(({ label, value }) => [label, value]) : []), ["Managing Director", "To be published"]].map(([k, v]) => (
                   <div key={k} className="grid gap-1 px-5 py-4 sm:grid-cols-[12rem_1fr]"><dt className="text-sm text-muted">{k}</dt><dd className="font-medium">{v}</dd></div>
                 ))}
               </dl>

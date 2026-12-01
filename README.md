@@ -25,7 +25,7 @@ Needs Node 20+. There is no database, no environment variables and no secrets.
 ## Things PITB should know
 - **Content is from the PHA Content Brief (17 Nov 2026)**; items are labelled Approved / Proposed / Reported. Verify before launch.
 - **Registered figures:** The homepage and park overview use PHA’s registered-details summary. Agency-level park acreage and green-belt lengths use the workbook’s district rows. The summary and workbook can differ slightly.
-- **Only 21 of 41 agencies have park data**; the other 20 show "coming online".
+- **Park coverage:** The 21-agency register supplies individual park listings. The first worksheet (“Green Area + HR”) of PHA_New20_OM_Requirement.xlsx supplies city-limits summaries for the 20 agencies notified in 2026.
 - **Staff contact details** (names, phones, emails) from the data sheet were deliberately left out of the public data.
 - **Photos:** `public/photos` and `public/basant` are placeholders (some stock). `public/show` are from the PHA website's Horse and Cattle Show 2025 gallery. Confirm usage rights.
 - **Not built yet:** real complaint/NOC/tender submission (forms are UI only), Urdu version, CMS, per-park pages, analytics.

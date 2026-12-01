@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { agencies, phaseMeta } from "@/lib/data";
+import { formatStat, getNewAgencyStat } from "@/lib/stats";
 
 type StatusFilter = "all" | "Established" | "Notified";
 
@@ -36,15 +37,18 @@ export function AgenciesExplorer() {
         <p className="mt-6 rounded-lg border border-dashed border-line p-8 text-center text-muted">No district matches “{q}”. Check the spelling or clear the filter.</p>
       ) : (
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {list.map((a) => (
-            <li key={a.slug}>
-              <Link href={`/agencies/${a.slug}`} className="flex h-full flex-col rounded-lg border border-line bg-white p-4 transition hover:border-leaf hover:shadow-md">
-                <span className="font-display text-lg font-semibold text-canopy">{a.name}</span>
-                <span className="mt-1 text-sm text-muted">{a.phase === "2025" ? phaseMeta[a.phase].cohort : phaseMeta[a.phase].status}</span>
-                {a.acres && <span className="mt-3 text-sm font-medium">{a.acres.toLocaleString()} acres mapped</span>}
-              </Link>
-            </li>
-          ))}
+          {list.map((a) => {
+            const newAgencyStat = getNewAgencyStat(a.slug);
+            return (
+              <li key={a.slug}>
+                <Link href={`/agencies/${a.slug}`} className="flex h-full flex-col rounded-lg border border-line bg-white p-4 transition hover:border-leaf hover:shadow-md">
+                  <span className="font-display text-lg font-semibold text-canopy">{a.name}</span>
+                  <span className="mt-1 text-sm text-muted">{a.phase === "2025" ? phaseMeta[a.phase].cohort : phaseMeta[a.phase].status}</span>
+                  {newAgencyStat ? <span className="mt-3 text-sm font-medium">{newAgencyStat.parks} parks · {formatStat(newAgencyStat.acres)} urban green acres</span> : a.acres && <span className="mt-3 text-sm font-medium">{a.acres.toLocaleString()} acres mapped</span>}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

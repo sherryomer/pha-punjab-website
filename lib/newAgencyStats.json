@@ -1,0 +1,162 @@
+{
+  "bahawalnagar": {
+    "parks": 3,
+    "belts": 6,
+    "km": 19.0,
+    "roundabouts": 8,
+    "acres": 21.0,
+    "municipalStaff": 27
+  },
+  "hafizabad": {
+    "parks": 4,
+    "belts": 3,
+    "km": 17.0,
+    "roundabouts": 3,
+    "acres": 34.0,
+    "municipalStaff": 4
+  },
+  "mandi-bahauddin": {
+    "parks": 4,
+    "belts": 8,
+    "km": 27.0,
+    "roundabouts": 0,
+    "acres": 27.0,
+    "municipalStaff": 14
+  },
+  "narowal": {
+    "parks": 4,
+    "belts": 13,
+    "km": 19.0,
+    "roundabouts": 4,
+    "acres": 46.0,
+    "municipalStaff": 5
+  },
+  "chakwal": {
+    "parks": 7,
+    "belts": 2,
+    "km": 14.0,
+    "roundabouts": 0,
+    "acres": 16.0,
+    "municipalStaff": 25
+  },
+  "attock": {
+    "parks": 8,
+    "belts": 8,
+    "km": 2.0,
+    "roundabouts": 1,
+    "acres": 40.0,
+    "municipalStaff": 11
+  },
+  "layyah": {
+    "parks": 13,
+    "belts": 4,
+    "km": 4.0,
+    "roundabouts": 9,
+    "acres": 20.0,
+    "municipalStaff": 17
+  },
+  "rajanpur": {
+    "parks": 8,
+    "belts": 6,
+    "km": 3.64,
+    "roundabouts": 2,
+    "acres": 14.0,
+    "municipalStaff": 23
+  },
+  "kasur": {
+    "parks": 4,
+    "belts": 2,
+    "km": 8.0,
+    "roundabouts": 6,
+    "acres": 96.0,
+    "municipalStaff": 27
+  },
+  "pakpattan": {
+    "parks": 8,
+    "belts": 10,
+    "km": 9.0,
+    "roundabouts": 5,
+    "acres": 26.0,
+    "municipalStaff": 7
+  },
+  "chiniot": {
+    "parks": 8,
+    "belts": 4,
+    "km": 10.0,
+    "roundabouts": 1,
+    "acres": 12.76,
+    "municipalStaff": 30
+  },
+  "toba-tek-singh": {
+    "parks": 9,
+    "belts": 3,
+    "km": 4.0,
+    "roundabouts": 1,
+    "acres": 25.0,
+    "municipalStaff": 22
+  },
+  "lodhran": {
+    "parks": 1,
+    "belts": 11,
+    "km": 8.0,
+    "roundabouts": 5,
+    "acres": 15.0,
+    "municipalStaff": 8
+  },
+  "vehari": {
+    "parks": 28,
+    "belts": 5,
+    "km": 9.5,
+    "roundabouts": 4,
+    "acres": 60.0,
+    "municipalStaff": 9
+  },
+  "mianwali": {
+    "parks": 3,
+    "belts": 11,
+    "km": 27.0,
+    "roundabouts": 7,
+    "acres": 25.0,
+    "municipalStaff": 25
+  },
+  "bhakkar": {
+    "parks": 10,
+    "belts": 9,
+    "km": 9.0,
+    "roundabouts": 6,
+    "acres": 4.35,
+    "municipalStaff": 16
+  },
+  "talagang": {
+    "parks": 3,
+    "belts": 4,
+    "km": 10.0,
+    "roundabouts": 4,
+    "acres": 2.0,
+    "municipalStaff": 5
+  },
+  "kot-addu": {
+    "parks": 5,
+    "belts": 8,
+    "km": 11.62,
+    "roundabouts": 11,
+    "acres": 20.45,
+    "municipalStaff": 10
+  },
+  "taunsa": {
+    "parks": 4,
+    "belts": 2,
+    "km": 1.85,
+    "roundabouts": 3,
+    "acres": 26.0,
+    "municipalStaff": 11
+  },
+  "wazirabad": {
+    "parks": 10,
+    "belts": 3,
+    "km": 10.0,
+    "roundabouts": 2,
+    "acres": 18.0,
+    "municipalStaff": 5
+  }
+}

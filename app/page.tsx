@@ -6,13 +6,9 @@ import { InteractiveMap } from "@/components/InteractiveMap";
 import { DistrictSearch } from "@/components/DistrictSearch";
 import { ButtonLink, Section, StatusBadge } from "@/components/ui";
 import { milestones, projects } from "@/lib/data";
-import { formatStat, registeredParkStats, totals } from "@/lib/stats";
+import { formatStat, newAgencyCount, newAgencyFigures, newAgencyTotals, registeredParkStats, totals } from "@/lib/stats";
 
 const headlineStats = [
-  { value: "41", label: "Horticulture Agencies, one in every district" },
-  ...registeredParkStats,
-  { value: "10,875", label: "Employees registered for attendance" },
-  { value: "285", label: "Roundabouts and chowks" },
   { value: "3,973", label: "Machinery units being procured" },
   { value: "2,806", label: "Jobs to be advertised" },
   { value: "13,853", label: "Flower beds in Lahore this season, up 45.7%" },
@@ -26,7 +22,7 @@ const quick = [
 ];
 
 const tiles = [
-  { href: "/projects", title: "Parks and gardens", sub: `${formatStat(totals.parks)} registered parks`, img: "/photos/rose-arbor.jpg", tone: "from-canopy-deep/90" },
+  { href: "/projects", title: "Parks and gardens", sub: `${formatStat(totals.parks + newAgencyTotals.parks)} parks recorded across Punjab`, img: "/photos/rose-arbor.jpg", tone: "from-canopy-deep/90" },
   { href: "/projects", title: "Seasonal flowers", sub: "13,853 beds in Lahore", img: "/photos/marigold-orange.jpg", tone: "from-[#7a3b00]/90" },
   { href: "/trees", title: "Trees for tomorrow", sub: "Amaltas, bamboo, Miyawaki", img: "/photos/amaltas-tree.jpg", tone: "from-[#3b4a00]/90" },
   { href: "/basant", title: "Basant 2027", sub: "12–14 March, Lahore", img: "/photos/kites-sky.jpg", tone: "from-petal/90" },
@@ -69,7 +65,7 @@ export default function Home() {
         </div>
         <dl className="absolute inset-x-0 bottom-20 hidden lg:block">
           <div className="wrap"><div className="grid grid-cols-4 gap-px overflow-hidden rounded-2xl bg-white/20 ring-1 ring-white/25 backdrop-blur-md [&>div]:bg-canopy-deep/55 [&>div]:px-6 [&>div]:py-4">
-            {[["41", "Horticulture Agencies"], [formatStat(totals.parks), "Registered parks"], [formatStat(totals.acres), "Acres of park green area"], [formatStat(totals.belts), "Registered green belts"]].map(([v, l]) => (
+            {[["41", "Horticulture Agencies"], [formatStat(totals.parks + newAgencyTotals.parks), "Parks recorded"], [formatStat(totals.belts + newAgencyTotals.belts), "Green belts and dividers recorded"], [`${formatStat(totals.km + newAgencyTotals.km)} km`, "Green-belt and divider length"]].map(([v, l]) => (
               <div key={l}><dd className="font-display text-3xl font-semibold text-sun">{v}</dd><dt className="text-sm text-white/80">{l}</dt></div>
             ))}
           </div></div>
@@ -114,15 +110,33 @@ export default function Home() {
       </Section>
 
       <section aria-label="Key figures" className="bg-canopy text-white">
-        <dl className="wrap grid grid-cols-2 gap-y-10 py-14 md:grid-cols-4 lg:grid-cols-6 lg:gap-x-4">
-          {headlineStats.map((s) => (
+        <h2 className="wrap pt-12 text-2xl">Figures for the {totals.agencies} established agencies</h2>
+        <dl className="wrap grid grid-cols-2 gap-6 py-7 md:grid-cols-4 lg:grid-cols-6">
+          {[...registeredParkStats, { value: "10,875", label: "Employees registered for attendance" }, { value: "285", label: "Roundabouts and chowks" }].map((s) => (
             <div key={s.label} className="border-l-2 border-sun/60 pl-4">
               <dd className="font-display text-3xl font-semibold text-sun lg:text-[1.75rem]">{s.value}</dd>
               <dt className="mt-1 text-sm leading-snug text-white/75">{s.label}</dt>
             </div>
           ))}
         </dl>
-        <p className="wrap pb-8 text-xs text-white/55">Registered parks, park assets and green belts cover {totals.agencies} Horticulture Agencies. Registration figures come from PHA’s registered-details summary.</p>
+        <h2 className="wrap border-t border-white/20 pt-8 text-2xl">Figures for the {newAgencyCount} agencies notified in 2026</h2>
+        <dl className="wrap grid grid-cols-2 gap-6 py-7 md:grid-cols-3 lg:grid-cols-6">
+          {newAgencyFigures(newAgencyTotals).map(({ value, label }) => (
+            <div key={label} className="border-l-2 border-sun/60 pl-4">
+              <dt className="text-sm text-white/75">{label}</dt>
+              <dd className="font-display text-3xl font-semibold text-sun lg:text-[1.75rem]">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="wrap pb-8 text-sm text-white/75">The figures for the {newAgencyCount} newly notified agencies cover city limits, including urban green area and existing municipal staff.</p>
+        <dl aria-label="Other PHA figures" className="wrap grid grid-cols-2 gap-6 border-t border-white/20 py-8 md:grid-cols-3">
+          {headlineStats.map(({ value, label }) => (
+            <div key={label} className="border-l-2 border-sun/60 pl-4">
+              <dt className="text-sm text-white/75">{label}</dt>
+              <dd className="font-display text-3xl font-semibold text-sun lg:text-[1.75rem]">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <Section tone="mist" title="One Agency in each of Punjab’s 41 districts" intro="Ten Agencies grew out of the old city authorities. Eleven more were established in 2025. The Cabinet approved the last twenty on 19 October 2026 to cover every remaining district. Point at a district to see its Agency.">

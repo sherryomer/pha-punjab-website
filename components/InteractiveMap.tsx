@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { agencies, getAgencyHistory, phaseMeta, type Agency, type Phase } from "@/lib/data";
 import labels from "@/lib/mapLabels.json";
-import { formatStat, getStat } from "@/lib/stats";
+import { formatStat, getNewAgencyStat, getStat, newAgencyFigures } from "@/lib/stats";
 
 const W = 1140, H = 1340;
 const COLORS: Record<Phase, [number, number, number]> = { established: [46, 158, 99], "2025": [61, 126, 191], "2026": [233, 180, 76] };
@@ -109,6 +109,7 @@ export function InteractiveMap({ compact = false }: { compact?: boolean }) {
 
   const history = active && getAgencyHistory(active);
   const stat = active ? getStat(active.slug) : undefined;
+  const newAgencyStat = active ? getNewAgencyStat(active.slug) : undefined;
   const [ax, ay] = active ? pos[active.slug] ?? [0, 0] : [0, 0];
 
   return (
@@ -139,6 +140,18 @@ export function InteractiveMap({ compact = false }: { compact?: boolean }) {
                   <div key={l} className="rounded-xl bg-mist p-3"><dd className="font-display text-2xl font-semibold text-canopy">{v}</dd><dt className="text-xs text-muted">{l}</dt></div>
                 ))}
               </dl>
+            ) : newAgencyStat ? (
+              <>
+                <p className="mt-4 text-sm text-muted">City-limits figures</p>
+                <dl className="mt-2 grid grid-cols-2 gap-3 text-center sm:grid-cols-3">
+                  {newAgencyFigures(newAgencyStat).slice(0, 3).map(({ value, label }) => (
+                    <div key={label} className="rounded-xl bg-mist p-3">
+                      <dt className="text-xs text-muted">{label}</dt>
+                      <dd className="font-display text-2xl font-semibold text-canopy">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
             ) : <p className="mt-4 text-muted">{phaseMeta[active.phase].blurb} Park and green-belt data will appear when published.</p>}
             <Link href={`/agencies/${active.slug}`} className="mt-6 inline-flex rounded-full bg-canopy px-6 py-3 font-semibold text-white hover:bg-leaf">Open {active.name} Agency</Link>
           </>
