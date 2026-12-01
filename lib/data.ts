@@ -31,7 +31,7 @@ export const agencies: Agency[] = [
 ];
 
 export const phaseMeta = {
-  established: { status: "Established", cohort: "Established · Original authorities", blurb: "One of the original Parks and Horticulture Authorities that became district agencies under the Punjab Horticulture Authority Act, 2025." },
+  established: { status: "Established", cohort: "Established · Original authorities", blurb: "One of the former city horticulture authorities that became district agencies under the Punjab Horticulture Authority Act, 2025." },
   "2025": { status: "Established", cohort: "Established in 2025", blurb: "One of the 11 Horticulture Agencies established in 2025 under the Punjab Horticulture Authority Act." },
   "2026": { status: "Notified", cohort: "Notified in November 2026", blurb: "One of the 20 Horticulture Agencies notified in November 2026." },
 } as const;

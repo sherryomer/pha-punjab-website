@@ -14,7 +14,7 @@ export default function Page() {
         <div className="wrap py-16 sm:py-24">
           <h1 className="max-w-3xl text-4xl leading-[1.08] sm:text-6xl">Horse and Cattle Show</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
-            Punjab&rsquo;s oldest livestock and equestrian festival, first held in {showFacts.first} and revived in {showFacts.revived}. The Parks and Horticulture Authority organised the 2025 edition.
+            Punjab&rsquo;s oldest livestock and equestrian festival, first held in {showFacts.first} and revived in {showFacts.revived}. PHA organised the 2025 edition.
           </p>
         </div>
         <div aria-hidden className="h-1.5 bg-gradient-to-r from-sun via-marigold to-petal" />

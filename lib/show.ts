@@ -25,7 +25,7 @@ export const showPosters = [
   { src: "/show/poster-get-ready.jpg", alt: "Get Ready, Lahore! Horse and Cattle Show 2025 poster" },
 ];
 
-export const showHeadline = "In line with the vision of the Punjab Government, the Parks and Horticulture Authority (PHA) organised the Horse and Cattle Show 2025 in February: opening ceremony on 9 February at Fortress Stadium and closing ceremony on 23 February at Greater Iqbal Park.";
+export const showHeadline = "In line with the vision of the Punjab Government, PHA organised the Horse and Cattle Show 2025 in February: opening ceremony on 9 February at Fortress Stadium and closing ceremony on 23 February at Greater Iqbal Park.";
 
 export const showSixteen = ["Opening ceremony", "Float parade", "Flower exhibition", "Tent pegging and mounted archery", "Kabaddi match", "Rustam-e-Punjab wrestling contest", "Music and food festival", "Children's festival", "Sufi festival", "Adventure sports event", "Vintage car show", "Cyclothon", "Punjab Industries and Artisans Expo", "Horse and Cattle Show", "Closing ceremony", "Public entertainment events"];
 
