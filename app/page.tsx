@@ -5,17 +5,28 @@ import { HeroSlides } from "@/components/HeroSlides";
 import { InteractiveMap } from "@/components/InteractiveMap";
 import { DistrictSearch } from "@/components/DistrictSearch";
 import { ButtonLink, Section, StatusBadge } from "@/components/ui";
-import { headlineStats, milestones, projects } from "@/lib/data";
+import { milestones, projects } from "@/lib/data";
+import { formatStat, registeredParkStats, totals } from "@/lib/stats";
+
+const headlineStats = [
+  { value: "41", label: "Horticulture Agencies, one in every district" },
+  ...registeredParkStats,
+  { value: "10,875", label: "Employees registered for attendance" },
+  { value: "285", label: "Roundabouts and chowks" },
+  { value: "3,973", label: "Machinery units being procured" },
+  { value: "2,806", label: "Jobs to be advertised" },
+  { value: "13,853", label: "Flower beds in Lahore this season, up 45.7%" },
+];
 
 const quick = [
   { href: "/services#complaints", title: "Report a problem", text: "Every complaint has a deadline.", icon: "M12 9v4m0 4h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" },
   { href: "/trees#noc", title: "Tree NOC", text: "Apply before work near trees.", icon: "M12 22v-7m0 0c-4 0-7-3-7-7 0-3 2-5 4-6 1-3 5-3 6 0 2 1 4 3 4 6 0 4-3 7-7 7Z" },
-  { href: "/parks", title: "Find a park", text: "1,580 parks with hours and facilities.", icon: "M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" },
+  { href: "/parks", title: "Find a park", text: `${formatStat(totals.parks)} parks with hours and facilities.`, icon: "M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" },
   { href: "/careers", title: "Work with PHA", text: "2,806 posts to come.", icon: "M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2ZM10 5h4v2h-4V5Z" },
 ];
 
 const tiles = [
-  { href: "/projects", title: "Parks and gardens", sub: "1,625 parks cared for", img: "/photos/rose-arbor.jpg", tone: "from-canopy-deep/90" },
+  { href: "/projects", title: "Parks and gardens", sub: `${formatStat(totals.parks)} registered parks`, img: "/photos/rose-arbor.jpg", tone: "from-canopy-deep/90" },
   { href: "/projects", title: "Seasonal flowers", sub: "13,853 beds in Lahore", img: "/photos/marigold-orange.jpg", tone: "from-[#7a3b00]/90" },
   { href: "/trees", title: "Trees for tomorrow", sub: "Amaltas, bamboo, Miyawaki", img: "/photos/amaltas-tree.jpg", tone: "from-[#3b4a00]/90" },
   { href: "/basant", title: "Basant 2027", sub: "12–14 March, Lahore", img: "/photos/kites-sky.jpg", tone: "from-petal/90" },
@@ -58,7 +69,7 @@ export default function Home() {
         </div>
         <dl className="absolute inset-x-0 bottom-20 hidden lg:block">
           <div className="wrap"><div className="grid grid-cols-4 gap-px overflow-hidden rounded-2xl bg-white/20 ring-1 ring-white/25 backdrop-blur-md [&>div]:bg-canopy-deep/55 [&>div]:px-6 [&>div]:py-4">
-            {[["41", "Horticulture Agencies"], ["1,625", "Parks looked after"], ["7,968", "Acres of green area"], ["2,596 km", "Green belts"]].map(([v, l]) => (
+            {[["41", "Horticulture Agencies"], [formatStat(totals.parks), "Registered parks"], [formatStat(totals.acres), "Acres of park green area"], [formatStat(totals.belts), "Registered green belts"]].map(([v, l]) => (
               <div key={l}><dd className="font-display text-3xl font-semibold text-sun">{v}</dd><dt className="text-sm text-white/80">{l}</dt></div>
             ))}
           </div></div>
@@ -103,7 +114,7 @@ export default function Home() {
       </Section>
 
       <section aria-label="Key figures" className="bg-canopy text-white">
-        <dl className="wrap grid grid-cols-2 gap-y-10 py-14 md:grid-cols-4 lg:grid-cols-8 lg:gap-x-4">
+        <dl className="wrap grid grid-cols-2 gap-y-10 py-14 md:grid-cols-4 lg:grid-cols-6 lg:gap-x-4">
           {headlineStats.map((s) => (
             <div key={s.label} className="border-l-2 border-sun/60 pl-4">
               <dd className="font-display text-3xl font-semibold text-sun lg:text-[1.75rem]">{s.value}</dd>
@@ -111,7 +122,7 @@ export default function Home() {
             </div>
           ))}
         </dl>
-        <p className="wrap pb-8 text-xs text-white/55">Parks and green-belt figures cover the 21 Agencies that held parks before the 2026 expansion. Source: CM review and Cabinet papers, October 2026.</p>
+        <p className="wrap pb-8 text-xs text-white/55">Registered parks, park assets and green belts cover {totals.agencies} Horticulture Agencies. Registration figures come from PHA’s registered-details summary.</p>
       </section>
 
       <Section tone="mist" title="One Agency in each of Punjab’s 41 districts" intro="Ten Agencies grew out of the old city authorities. Eleven more were established in 2025. The Cabinet approved the last twenty on 19 October 2026 to cover every remaining district. Point at a district to see its Agency.">

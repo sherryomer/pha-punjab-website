@@ -57,17 +57,6 @@ export function getAgencyHistory(agency: Agency): AgencyHistory {
   return { label: "Agency notified", date: "November 2026" };
 }
 
-export const headlineStats = [
-  { value: "41", label: "Horticulture Agencies, one in every district" },
-  { value: "1,625", label: "Parks looked after" },
-  { value: "2,596 km", label: "Green belts and dividers" },
-  { value: "285", label: "Roundabouts and chowks" },
-  { value: "7,968", label: "Acres of mapped green area" },
-  { value: "3,973", label: "Machinery units being procured" },
-  { value: "2,806", label: "Jobs to be advertised" },
-  { value: "13,853", label: "Flower beds in Lahore this season, up 45.7%" },
-];
-
 export const leadership = {
   authority: {
     title: "Chairperson",

@@ -24,7 +24,7 @@ Needs Node 20+. There is no database, no environment variables and no secrets.
 
 ## Things PITB should know
 - **Content is from the PHA Content Brief (17 Nov 2026)**; items are labelled Approved / Proposed / Reported. Verify before launch.
-- **Figures differ between sources:** the brief says 1,625 parks / 594 green belts / 2,596 km; the data sheet lists 1,580 / 617 / 1,209 km. The home page headline uses the brief; the park directory and agency pages use the sheet.
+- **Registered figures:** The homepage and park overview use PHA’s registered-details summary. Agency-level park acreage and green-belt lengths use the workbook’s district rows. The summary and workbook can differ slightly.
 - **Only 21 of 41 agencies have park data**; the other 20 show "coming online".
 - **Staff contact details** (names, phones, emails) from the data sheet were deliberately left out of the public data.
 - **Photos:** `public/photos` and `public/basant` are placeholders (some stock). `public/show` are from the PHA website's Horse and Cattle Show 2025 gallery. Confirm usage rights.

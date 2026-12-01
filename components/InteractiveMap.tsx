@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { agencies, getAgencyHistory, phaseMeta, type Agency, type Phase } from "@/lib/data";
 import labels from "@/lib/mapLabels.json";
-import { getStat } from "@/lib/stats";
+import { formatStat, getStat } from "@/lib/stats";
 
 const W = 1140, H = 1340;
 const COLORS: Record<Phase, [number, number, number]> = { established: [46, 158, 99], "2025": [61, 126, 191], "2026": [233, 180, 76] };
@@ -135,7 +135,7 @@ export function InteractiveMap({ compact = false }: { compact?: boolean }) {
             {history && <p className="mt-2 text-sm text-muted">{history.label} · {history.date}</p>}
             {stat ? (
               <dl className="mt-5 grid grid-cols-3 gap-3 text-center">
-                {[[stat.parks.toLocaleString(), "parks"], [stat.acres.toLocaleString(undefined, { maximumFractionDigits: 0 }), "acres"], [`${Math.round(stat.km).toLocaleString()} km`, "green belts"]].map(([v, l]) => (
+                {[[stat.parks.toLocaleString(), "parks"], [formatStat(stat.acres), "park acres"], [`${formatStat(stat.km)} km`, "green-belt length"]].map(([v, l]) => (
                   <div key={l} className="rounded-xl bg-mist p-3"><dd className="font-display text-2xl font-semibold text-canopy">{v}</dd><dt className="text-xs text-muted">{l}</dt></div>
                 ))}
               </dl>

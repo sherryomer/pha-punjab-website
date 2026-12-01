@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { agencies, getAgencyHistory, phaseMeta } from "@/lib/data";
-import { getStat } from "@/lib/stats";
+import { formatStat, getStat } from "@/lib/stats";
 import { ParkExplorer } from "@/components/ParkExplorer";
 import { PageHero, Section } from "@/components/ui";
 
@@ -40,7 +40,7 @@ export default async function Page({ params }: PageProps<"/agencies/[slug]">) {
         <>
           <section aria-label={`${a.name} in numbers`} className="border-b border-line bg-white">
             <dl className="wrap grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4">
-              {[[s.parks.toLocaleString(), "Parks listed"], [s.acres.toLocaleString(undefined, { maximumFractionDigits: 0 }), "Acres of parks mapped"], [s.belts.toLocaleString(), "Green belts"], [`${Math.round(s.km).toLocaleString()} km`, "Green-belt length recorded"]].map(([v, l]) => (
+              {[[s.parks.toLocaleString(), "Registered parks"], [formatStat(s.acres), "Acres of park green area"], [s.belts.toLocaleString(), "Registered green belts"], [`${formatStat(s.km)} km`, "Green-belt length recorded"]].map(([v, l]) => (
                 <div key={l}><dd className="font-display text-4xl font-semibold text-canopy">{v}</dd><dt className="mt-1 text-sm text-muted">{l}</dt></div>
               ))}
             </dl>
