@@ -5,11 +5,12 @@ import { leadership as L } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Leadership" };
 
-function Card({ title, unit, name, photo, tone = "light", children }: {
+function Card({ title, unit, name, photo, photoClassName, tone = "light", children }: {
   title: string;
   unit: string;
   name?: string;
   photo?: string;
+  photoClassName?: string;
   tone?: "dark" | "light" | "gold";
   children?: React.ReactNode;
 }) {
@@ -20,7 +21,7 @@ function Card({ title, unit, name, photo, tone = "light", children }: {
       <div className={photo ? "flex flex-col items-center gap-4 text-center" : "flex items-center gap-4"}>
         {photo ? (
           <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-lg bg-mist" style={{ maxWidth: photoSize }}>
-            <Image src={photo} alt="" fill sizes={`${photoSize}px`} className="object-cover object-[center_20%]" />
+            <Image src={photo} alt="" fill sizes={`${photoSize}px`} className={`object-cover object-[center_20%] ${photoClassName ?? ""}`} />
           </div>
         ) : name ? (
           <span aria-hidden className="flex h-14 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-full bg-mist text-canopy">
