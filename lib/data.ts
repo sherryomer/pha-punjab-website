@@ -73,7 +73,7 @@ export const leadership = {
   ],
   directors: [
     { title: "Director", unit: "Admin & Finance", name: "Hafiz Bilal Basra", photo: "/leadership/hafiz-bilal-basra-clean.webp", staff: ["Deputy Director, Finance", "Deputy Director, Admin", "Assistant Director, Audit", "Assistant Director, Accounts & Budget"] },
-    { title: "Director", unit: "Horticulture", staff: ["Deputy Director, Horticulture", "Assistant Director, Horticulture", "Deputy Director, Resource & Marketing"] },
+    { title: "Director", unit: "Horticulture", name: "Ghulam Mustafa Shad", photo: "/leadership/ghulam-mustafa-shad.webp", staff: ["Deputy Director, Horticulture", "Assistant Director, Horticulture", "Deputy Director, Resource & Marketing"] },
     { title: "Director", unit: "Headquarters", name: "Saadia Jamal", staff: ["PRO, Public Relations", "Law Officer", "Deputy Director, IT / Monitoring"] },
     { title: "Director", unit: "Planning & Development", name: "Hammad Yousaf", photo: "/leadership/hammad-yousaf.webp", staff: ["Deputy Director, P&D", "Assistant Director, Engineering", "Assistant Director, Architect / Landscape"] },
   ],
