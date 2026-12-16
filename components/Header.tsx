@@ -15,7 +15,7 @@ const nav = [
   { href: "/trees", label: "Trees" },
   { href: "/services", label: "Services" },
   { href: "/careers", label: "Careers" },
-  { href: "/tenders-notice", label: "Tenders Notice" },
+  { href: "/tenders", label: "Tenders" },
 ];
 
 export function Header() {
