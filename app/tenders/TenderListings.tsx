@@ -9,6 +9,7 @@ export type Tender = {
   closeDate?: string;
   notice: string;
   biddingDocument: string;
+  preBidMinutes?: string;
 };
 
 const pakistanDay = new Intl.DateTimeFormat("en-CA", {
@@ -27,7 +28,7 @@ function formatDate(date?: string) {
   return date ? displayDate.format(new Date(date)) : "";
 }
 
-const columns = ["Department", "Procurement Title", "Type", "Publish Date", "Close Date", "Tender Notice", "Bidding Document"];
+const columns = ["Department", "Procurement Title", "Type", "Publish Date", "Close Date", "Tender Notice", "Bidding Document", "PreBid Meeting Minutes"];
 
 function DocumentLinks({ file, label }: { file: string; label: string }) {
   const href = `/tenders/${file}`;
@@ -73,7 +74,7 @@ export function TenderListings({ tenders, initialTime }: { tenders: Tender[]; in
         </p>
       ) : (
         <div className="mt-4 overflow-x-auto rounded-xl border border-line" tabIndex={0} role="region" aria-label="Tender listings">
-          <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
+          <table className="w-full min-w-[64rem] border-collapse text-left text-sm">
             <caption className="sr-only">Punjab Horticulture Authority procurement listings</caption>
             <thead className="border-b border-line bg-canopy text-white">
               <tr>
@@ -92,6 +93,7 @@ export function TenderListings({ tenders, initialTime }: { tenders: Tender[]; in
                   <td className="px-4 py-4">{formatDate(tender.closeDate)}</td>
                   <td className="px-4 py-4"><DocumentLinks file={tender.notice} label={`notice for ${tender.title}`} /></td>
                   <td className="px-4 py-4"><DocumentLinks file={tender.biddingDocument} label={`bidding document for ${tender.title}`} /></td>
+                  <td className="px-4 py-4">{tender.preBidMinutes && <DocumentLinks file={tender.preBidMinutes} label={`pre-bid meeting minutes for ${tender.title}`} />}</td>
                 </tr>
               ))}
             </tbody>

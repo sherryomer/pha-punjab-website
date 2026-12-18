@@ -13,6 +13,7 @@ const tenders: Tender[] = [
     closeDate: "2026-12-22",
     notice: "sky-lift-notice.pdf",
     biddingDocument: "sky-lift-prequalification.pdf",
+    preBidMinutes: "pre-bid-meeting-minutes.pdf",
   },
   {
     title: "Procurement of machinery (excavator)",
@@ -21,6 +22,7 @@ const tenders: Tender[] = [
     closeDate: "2026-12-22",
     notice: "excavator-notice.pdf",
     biddingDocument: "excavator-bidding.pdf",
+    preBidMinutes: "pre-bid-meeting-minutes.pdf",
   },
   {
     title: "Procurement of machinery (implements – bush cutters, sprayers, engines, pumps, chain saws, leaf vacuums and hedge cutters)",
@@ -29,6 +31,7 @@ const tenders: Tender[] = [
     closeDate: "2026-12-22",
     notice: "bush-cutters-and-implements-notice.pdf",
     biddingDocument: "bush-cutters-and-implements-bidding.pdf",
+    preBidMinutes: "pre-bid-meeting-minutes.pdf",
   },
   {
     title: "Procurement of machinery (implements – lawn mowers, shredders, trimmers, edgers, shears and loppers)",
@@ -37,6 +40,7 @@ const tenders: Tender[] = [
     closeDate: "2026-12-22",
     notice: "lawn-mowers-and-implements-notice.pdf",
     biddingDocument: "lawn-mowers-and-implements-bidding.pdf",
+    preBidMinutes: "pre-bid-meeting-minutes.pdf",
   },
 ];
 
